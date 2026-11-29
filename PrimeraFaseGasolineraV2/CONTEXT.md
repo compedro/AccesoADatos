@@ -64,7 +64,7 @@
 
 ---
 
-## 7. Estado de ejecución (registro cronológico; última modificación 27/11/2026)
+## 7. Estado de ejecución (registro cronológico; última modificación 29/11/2026)
 
 - [25/11/2026] Completado: `GestorVentas` depende de `ItfGestorArchivo`; CSV saneados; tipos migrados a `Integer` nullable y `BigDecimal` con escala 2 y `HALF_UP`; IDs por máximo + 1 en `GestorVentas.darAltaCliente` y `GestorVentas.procesarPago`.
 - [25/11/2026] Decisión del usuario: no se crean copias `.bak`; los registros eran datos de prueba sin valor. No reabrir este punto.
@@ -86,3 +86,10 @@
 - [27/11/2026] Decisión del usuario: la relación 1:1 cliente↔tarjeta se guarda solo en `TarjetaFidelizacion` (opción A). `Cliente` no guarda la tarjeta; para consultarla se usará el repositorio en Fase 2. En MySQL el FK sigue en la tabla de tarjetas.
 - [27/11/2026] Completado: `TarjetaFidelizacion.java` con `idTarjeta`, `numeroTarjeta`, `fechaEmision`, `titular` y `fechaAsignacion`. El constructor crea tarjetas sin titular; `TarjetaFidelizacion.asignarTitular` asigna ambos campos y rechaza fechas nulas o una segunda asignación. No hay `setTitular`. Compilación y prueba temporal verificadas.
 - [27/11/2026] Completado: `codigoCliente` incorporado a `Cliente` como referencia de negocio separada de `idCliente` (opción A: lo introduce el usuario). `GestorVentas.darAltaCliente` valida código vacío y duplicado antes de instanciar; `Main.main` lo solicita; `GestorArchivoCSV` y `GestorArchivoJSON` lo serializan; `clientes.csv` y `clientes.json` usan `CLI-001`. Compilación y prueba de ida y vuelta verificadas.
+- [29/11/2026] Decisión del usuario: firma común con `BigDecimal` para `Producto.validarCantidad` y `Producto.calcularImporte` (opción A), para que el futuro gestor de ticket no pregunte por la modalidad. Queda asumido que una modalidad futura con otros tipos de dato exigiría revisar el contrato.
+- [29/11/2026] Completado: `Producto.java` (abstracta, con `enum EstadoProducto`), `ProductoEnvasado.java` (formato de envase; exige cantidad de valor entero mediante `stripTrailingZeros().scale() <= 0`) y `ProductoGranel.java` (precisión de pesada en decimales). Ambas subclases redondean con `HALF_UP` a 2 decimales.
+- [29/11/2026] Decisión del usuario: la demostración se aísla en `DemostracionProductos.java` con su propio `main` (opción A), sin modificar `Main.main`. `README.md` deberá documentar ambos comandos de ejecución.
+- [29/11/2026] Verificado: compilación sin errores y ejecución de `DemostracionProductos.main` sobre una `List<Producto>` con ambas modalidades. Salida: refresco 2 → 3.00; refresco 1,500 y 1,00001 → rechazadas; almendras 2 → 24.00; almendras 1,500 → 18.00; almendras 1,00001 → rechazada. El terminal usa `stdout.encoding = Cp1252`; para ver los acentos hay que ejecutar Java con `-Dstdout.encoding=UTF-8`.
+- [29/11/2026] Decisión del usuario: inscripciones de campaña como clase de asociación propia `InscripcionCampana` (opción A), por encaje con la PK autoincremental de asociaciones fijada en §1.
+- [29/11/2026] Decisión del usuario: `Campana` controla sus inscripciones y rechaza duplicados por `codigoCliente` (opción A, comportamiento en dominio).
+- [29/11/2026] Completado: `InscripcionCampana.java` y `Campana.java`. Compilación verificada de `Gasolinera/src/*.java` sin errores. Pendiente: validar en servicio que `fechaFin` no sea anterior a `fechaInicio` antes de instanciar `Campana`.
