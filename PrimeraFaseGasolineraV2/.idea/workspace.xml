@@ -86,6 +86,7 @@
   "keyToString": {
     "Application.DemostracionCampanas.executor": "Run",
     "Application.DemostracionCatalogo.executor": "Run",
+    "Application.DemostracionIncidencias.executor": "Run",
     "Application.DemostracionProductos.executor": "Run",
     "Application.DemostracionVentas.executor": "Run",
     "Application.Main.executor": "Run",
@@ -103,7 +104,7 @@
     "nodejs_package_manager_path": "npm"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.DemostracionVentas">
+  <component name="RunManager" selected="Application.DemostracionIncidencias">
     <configuration name="DemostracionCampanas" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="DemostracionCampanas" />
       <module name="PrimeraFaseGasolineraV2" />
@@ -113,6 +114,13 @@
     </configuration>
     <configuration name="DemostracionCatalogo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="DemostracionCatalogo" />
+      <module name="PrimeraFaseGasolineraV2" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DemostracionIncidencias" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="DemostracionIncidencias" />
       <module name="PrimeraFaseGasolineraV2" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -132,20 +140,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="Main" />
-      <module name="PrimeraFaseGasolineraV2" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.DemostracionIncidencias" />
         <item itemvalue="Application.DemostracionVentas" />
         <item itemvalue="Application.DemostracionCatalogo" />
         <item itemvalue="Application.DemostracionProductos" />
         <item itemvalue="Application.DemostracionCampanas" />
-        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>

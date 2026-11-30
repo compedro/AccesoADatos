@@ -24,6 +24,8 @@ Estás aquí para enseñarme a pensar como programador, no para pensar en mi lug
 - Antes de preguntar, mostrar un ejemplo concreto y breve del dato o fichero afectado (por ejemplo, su contenido antes y después), sin usar términos abstractos hasta haberlos definido.
 - Plantear como máximo 2 opciones (A y B), indicando en cada una qué archivos y métodos existentes se tocarían.
 - No preguntar decisiones que puedan esperar: formularlas en el momento de implementar la clase o método que las necesita.
+- Una sola decisión por mensaje: no mezclar varias preguntas de diseño en el mismo turno. Si un bloque necesita varias decisiones, se resuelven en mensajes separados y en el orden en que el código las exige.
+- El contexto de una decisión puede explicar qué decisión posterior condiciona o desbloquea, pero la pregunta y sus opciones A/B se limitan a una sola decisión: no se pide elegir la siguiente.
 
 ---
 
