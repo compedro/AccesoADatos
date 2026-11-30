@@ -64,7 +64,7 @@
 
 ---
 
-## 7. Estado de ejecución (registro cronológico; última modificación 29/11/2026)
+## 7. Estado de ejecución (registro cronológico; última modificación 30/11/2026)
 
 - [25/11/2026] Completado: `GestorVentas` depende de `ItfGestorArchivo`; CSV saneados; tipos migrados a `Integer` nullable y `BigDecimal` con escala 2 y `HALF_UP`; IDs por máximo + 1 en `GestorVentas.darAltaCliente` y `GestorVentas.procesarPago`.
 - [25/11/2026] Decisión del usuario: no se crean copias `.bak`; los registros eran datos de prueba sin valor. No reabrir este punto.
@@ -93,3 +93,15 @@
 - [29/11/2026] Decisión del usuario: inscripciones de campaña como clase de asociación propia `InscripcionCampana` (opción A), por encaje con la PK autoincremental de asociaciones fijada en §1.
 - [29/11/2026] Decisión del usuario: `Campana` controla sus inscripciones y rechaza duplicados por `codigoCliente` (opción A, comportamiento en dominio).
 - [29/11/2026] Completado: `InscripcionCampana.java` y `Campana.java`. Compilación verificada de `Gasolinera/src/*.java` sin errores. Pendiente: validar en servicio que `fechaFin` no sea anterior a `fechaInicio` antes de instanciar `Campana`.
+- [29/11/2026] Completado: `DemostracionCampanas.java` con su propio `main`: crea CMP-VERANO, inscribe a Ana y Luis, comprueba el duplicado por `codigoCliente` y muestra la campaña. (Fecha de creación indicada por el usuario; se registra ahora con esa fecha.)
+- [30/11/2026] Decisión del usuario: opción A; la validación del orden de fechas queda en un servicio nuevo, no en `DemostracionCampanas.main` ni en el constructor de `Campana`.
+- [30/11/2026] Completado: `GestorCampanas.java` con `GestorCampanas.crearCampana(...)`: rechaza código/nombre vacíos, nulos y `fechaFin` anterior a `fechaInicio` antes de instanciar; devuelve `null` como señal de fallo. `DemostracionCampanas.main` usa el servicio y añade un caso con fechas invertidas.
+- [30/11/2026] Decisión del usuario: opción A; `Proveedor` controla sus acuerdos y rechaza duplicados por referencia comercial del producto (`Proveedor.agregarAcuerdo`), sin `GestorCatalogo`.
+- [30/11/2026] Completado: `AcuerdoProveedorProducto.java` (id, proveedor, producto, referencia del proveedor, precio de compra y plazo de entrega en días) y `Proveedor.java` (contacto en `telefono`/`email`, lista de acuerdos y `Proveedor.tieneAcuerdoCon`). `DemostracionCatalogo.java` verifica alta, duplicado y segundo producto. `Producto.java` no se modifica.
+- [30/11/2026] Limitación explicitada: el alta conjunta proveedor+acuerdo y la prohibición de eliminar el último acuerdo (caso práctico, apartado de proveedores) quedan para servicio/Fase 2. Ahora solo se garantiza la no duplicación en dominio.
+- [30/11/2026] Decisión del usuario: opción A; `Pagos` incorpora `Integer idVenta` mediante constructor sobrecargado, conservando el constructor anterior y todos sus campos. `Venta` controla líneas, pagos y el estado de cobro.
+- [30/11/2026] Completado: `LineaVenta.java` (id propio, idVenta, numeroOrden, producto, cantidad, precio unitario cobrado e importe derivado) y `Venta.java` (enum `EstadoVenta`, `Venta.agregarLinea`, `Venta.calcularTotal`, `Venta.agregarPago`, `Venta.calcularImportePagado` y `Venta.confirmarPago`). `DemostracionVentas.java` comprueba cantidad inválida, orden repetido, cobro insuficiente y cobro exacto.
+- [30/11/2026] Regla aplicada: el precio cobrado se copia en la línea al crearla; cambios posteriores en `Producto.precioVenta` no recalculan tickets antiguos. El control de duplicados sigue en dominio, igual que en `Campana.inscribir` y `Proveedor.agregarAcuerdo`.
+- [30/11/2026] Decisión del usuario: opción A; `LineaVenta` controla sus devoluciones, sin `GestorDevoluciones`.
+- [30/11/2026] Completado: `Devolucion.java` (id, línea, cantidad, motivo, fecha/hora, empleado, importe reintegrado y apta para venta) y `LineaVenta.registrarDevolucion(...)`, con `LineaVenta.calcularCantidadDevuelta` y `LineaVenta.calcularImporteDevuelto`. `DemostracionDevoluciones.java` verifica devoluciones parciales sucesivas, rechazo por cantidad, rechazo por modalidad y tope de importe por redondeo.
+- [30/11/2026] Limitación explicitada: la concurrencia y las operaciones simultáneas sobre devoluciones siguen pendientes (caso práctico, línea 109); ahora solo se garantiza la regla acumulada en dominio.

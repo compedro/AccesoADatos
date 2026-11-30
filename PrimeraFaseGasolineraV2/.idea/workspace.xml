@@ -14,6 +14,65 @@
     <commands />
     <urls />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.7499614914176366E-36" />
+      <entry key="MS500" value="7.814870149202171E-8" />
+      <entry key="S2" value="0.022155391398453107" />
+      <entry key="S5" value="0.31907703874307386" />
+      <entry key="S10" value="0.7939931087024436" />
+      <entry key="S30" value="1.467903556964439" />
+      <entry key="S60" value="1.7131256913820208" />
+      <entry key="M2" value="1.8509341723501724" />
+      <entry key="M5" value="1.9389647477419947" />
+      <entry key="M10" value="1.9692425396768907" />
+      <entry key="M15" value="1.9794413520368153" />
+      <entry key="M30" value="1.9896937436929696" />
+      <entry key="H1" value="1.9948401208704307" />
+      <entry key="H2" value="1.9974183704490969" />
+      <entry key="H4" value="1.9987087624474256" />
+      <entry key="D1" value="1.9997847349983617" />
+      <entry key="W1" value="1.9999692464179968" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="3.184813835136415E-11" />
+      <entry key="MS500" value="0.00795464062811436" />
+      <entry key="S2" value="0.31948187728334243" />
+      <entry key="S5" value="0.9256430294747298" />
+      <entry key="S10" value="1.565446221474656" />
+      <entry key="S30" value="2.381429067713009" />
+      <entry key="S60" value="2.6682713117054764" />
+      <entry key="M2" value="2.82807033359743" />
+      <entry key="M5" value="2.9297098732299487" />
+      <entry key="M10" value="2.964596482574164" />
+      <entry key="M15" value="2.9763398128372702" />
+      <entry key="M30" value="2.9881408826150775" />
+      <entry key="H1" value="2.9940631660346315" />
+      <entry key="H2" value="2.9970297617780233" />
+      <entry key="H4" value="2.9985144252761904" />
+      <entry key="D1" value="2.999752340907406" />
+      <entry key="W1" value="2.99996461857896" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2,
   &quot;fromUser&quot;: false
@@ -25,7 +84,10 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.DemostracionCampanas.executor": "Run",
+    "Application.DemostracionCatalogo.executor": "Run",
     "Application.DemostracionProductos.executor": "Run",
+    "Application.DemostracionVentas.executor": "Run",
     "Application.Main.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -33,7 +95,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Pedro/Desktop/Arca/AccesoDatos/PrimeraFaseGasolineraV2",
+    "last_opened_file_path": "D:/Users/Alumno Mañana/OneDrive/Escritorio/Arca/AccesoDatos/PrimeraFaseGasolineraV2",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -41,7 +103,7 @@
     "nodejs_package_manager_path": "npm"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.DemostracionCampanas">
+  <component name="RunManager" selected="Application.DemostracionVentas">
     <configuration name="DemostracionCampanas" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="DemostracionCampanas" />
       <module name="PrimeraFaseGasolineraV2" />
@@ -49,8 +111,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="DemostracionCatalogo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="DemostracionCatalogo" />
+      <module name="PrimeraFaseGasolineraV2" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="DemostracionProductos" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="DemostracionProductos" />
+      <module name="PrimeraFaseGasolineraV2" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DemostracionVentas" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="DemostracionVentas" />
       <module name="PrimeraFaseGasolineraV2" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -65,8 +141,10 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.DemostracionCampanas" />
+        <item itemvalue="Application.DemostracionVentas" />
+        <item itemvalue="Application.DemostracionCatalogo" />
         <item itemvalue="Application.DemostracionProductos" />
+        <item itemvalue="Application.DemostracionCampanas" />
         <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>

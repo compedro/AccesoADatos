@@ -10,12 +10,20 @@ public class Pagos {
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private Integer idPago; // null = aún no persistido
+    private Integer idVenta; // null = aún no asociado; el constructor antiguo lo deja así
     private BigDecimal importe;
     private LocalDateTime fechaHora;
     private MedioPago medioPago;
 
+    // Se conserva el constructor anterior: los registros antiguos no se reinterpretan.
     public Pagos(Integer idPago, BigDecimal importe, LocalDateTime fechaHora, MedioPago medioPago) {
+        this(idPago, null, importe, fechaHora, medioPago);
+    }
+
+    public Pagos(Integer idPago, Integer idVenta, BigDecimal importe,
+                 LocalDateTime fechaHora, MedioPago medioPago) {
         this.idPago = idPago;
+        this.idVenta = idVenta;
         this.importe = importe;
         this.fechaHora = fechaHora;
         this.medioPago = medioPago;
@@ -27,6 +35,14 @@ public class Pagos {
 
     public void setIdPago(Integer idPago) {
         this.idPago = idPago;
+    }
+
+    public Integer getIdVenta() {
+        return idVenta;
+    }
+
+    public void setIdVenta(Integer idVenta) {
+        this.idVenta = idVenta;
     }
 
     public BigDecimal getImporte() {
@@ -55,7 +71,8 @@ public class Pagos {
 
     @Override
     public String toString() {
-        return String.format("%-5s %-10s %-20s %-10s%n",
-                idPago, importe, fechaHora.format(FORMATO_FECHA_HORA), medioPago);
+        String textoIdVenta = idVenta == null ? "-" : idVenta.toString();
+        return String.format("%-5s %-6s %-10s %-20s %-10s%n",
+                idPago, textoIdVenta, importe, fechaHora.format(FORMATO_FECHA_HORA), medioPago);
     }
 }
