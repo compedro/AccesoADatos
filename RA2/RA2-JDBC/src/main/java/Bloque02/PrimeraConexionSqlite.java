@@ -1,4 +1,4 @@
-package es.iesluisbraille.accesodatos.jardin.bloque02;
+package Bloque02;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,9 +14,13 @@ public final class PrimeraConexionSqlite {
 
     public static void main(String[] args) {
 
-        /*  Hardcodeado (NO recomendado)
-        Path archivo = args.length == 0 ? Path.of("data", "jardin-botanico.db") : Path.of(args[0]);
-        */
+        // Hardcodeado (NO recomendado)
+//        Path archivo = args.length == 0
+        // if true
+//        ? Path.of("data", "jardin-botanico.db")
+        // else
+//        : Path.of(args[0]);
+
 
         // Utilizando variables de entorno es la forma mas segura
         String dbPath = System.getenv().getOrDefault("SQLITE_DB_PATH", "data/jardin-botanico.db");

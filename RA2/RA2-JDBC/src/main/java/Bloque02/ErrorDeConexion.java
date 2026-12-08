@@ -1,4 +1,4 @@
-package es.iesluisbraille.accesodatos.jardin.bloque02;
+package Bloque02;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

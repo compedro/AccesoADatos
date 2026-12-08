@@ -1,4 +1,5 @@
-package es.iesluisbraille.accesodatos.jardin.bloque02;
+package Bloque02;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,10 +14,10 @@ import java.util.List;
 
 /**
  * Crea la base de datos SQLite "botanico.sqlite" a partir de:
- *   - sql/sqlite/01-esquema.sql  (tablas e índices)
- *   - sql/sqlite/02-datos.sql    (INSERTs)
- *
- *   OJO: Solo si no puedes ejecutar en consola queries SQLite.
+ * - sql/sqlite/01-esquema.sql  (tablas e índices)
+ * - sql/sqlite/02-datos.sql    (INSERTs)
+ * <p>
+ * OJO: Solo si no puedes ejecutar en consola queries SQLite.
  */
 public final class CrearBaseDatos {
     private static final String[] TABLAS = {"botanico", "credencial", "parcela", "arbol", "estudio"};
@@ -26,8 +27,8 @@ public final class CrearBaseDatos {
 
     public static void main(String[] args) {
         Path archivo = Path.of("botanicov2.sqlite");
-        Path esquema = Path.of("sql","sqlite", "01-esquema.sql");
-        Path datos = Path.of("sql","sqlite", "02-datos.sql");
+        Path esquema = Path.of("sql", "sqlite", "01-esquema.sql");
+        Path datos = Path.of("sql", "sqlite", "02-datos.sql");
 
         try {
             Files.deleteIfExists(archivo); // empezar siempre desde una base nueva
@@ -56,7 +57,9 @@ public final class CrearBaseDatos {
         }
     }
 
-    /** Ejecuta las sentencias de un fichero .sql dentro de la transacción actual. */
+    /**
+     * Ejecuta las sentencias de un fichero .sql dentro de la transacción actual.
+     */
     private static int ejecutarScript(Connection conexion, Path fichero) throws IOException, SQLException {
         String sql = Files.readString(fichero, StandardCharsets.UTF_8);
         int total = 0;
@@ -74,7 +77,9 @@ public final class CrearBaseDatos {
         return total;
     }
 
-    /** Divide el script por ';' ignorando los que van entre comillas simples y los comentarios "--". */
+    /**
+     * Divide el script por ';' ignorando los que van entre comillas simples y los comentarios "--".
+     */
     static List<String> dividirSentencias(String sql) {
         List<String> resultado = new ArrayList<>();
         StringBuilder actual = new StringBuilder();
@@ -113,7 +118,9 @@ public final class CrearBaseDatos {
         actual.setLength(0);
     }
 
-    /** Comprueba nº de filas por tabla, claves foráneas e integridad. */
+    /**
+     * Comprueba nº de filas por tabla, claves foráneas e integridad.
+     */
     private static void verificar(Connection conexion) throws SQLException {
         try (Statement st = conexion.createStatement()) {
             for (String tabla : TABLAS) {

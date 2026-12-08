@@ -1,7 +1,7 @@
 package Bloque3;
 
 //package es.iesluisbraille.accesodatos.jardin.bloque03;
-
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
@@ -15,11 +15,28 @@ public final class CrearTabla {
     }
 
     public static void main(String[] args) {
+
+
+
         // :memory: es el nombre especial de SQLite para una base temporal en RAM.
         // Vive exactamente lo que esta conexión: al cerrarla se pierden tabla y datos.
-        try (Connection conexion = DriverManager.getConnection("jdbc:sqlite::memory:");  //crea una BBDD nueva en memoria para no manipular la original
-             Statement sentencia = conexion.createStatement()) {
-            sentencia.execute("PRAGMA foreign_keys = ON"); //sqlLite no tiene claves foraneas habilitadas
+//        try (Connection conexion = DriverManager.getConnection("jdbc:sqlite::memory:");
+
+        //Parametros de conexion a BBDD SQlite
+             Path archivo = Path.of("botanicov2.sqlite"); // o la ruta de tu BBDD existente
+             String url = "jdbc:sqlite:" + archivo.toAbsolutePath();
+         try (Connection conexion = DriverManager.getConnection(url);
+
+
+//        //Parametros de conexion a MySQL
+//        String url = System.getenv("JARDIN_MYSQL_URL");
+//        String usuario = System.getenv("JARDIN_MYSQL_USER");
+//        String clave = System.getenv("JARDIN_MYSQL_PASSWORD");
+//        try (Connection conexion = DriverManager.getConnection(url, usuario, clave);
+
+
+            Statement sentencia = conexion.createStatement()) {
+            sentencia.execute("PRAGMA foreign_keys = ON");
 
             String ddl = """
                     CREATE TABLE parcela_demo (
@@ -29,7 +46,8 @@ public final class CrearTabla {
                     """;
             // execute acepta cualquier tipo de SQL. Su booleano indica si el primer
             // resultado es un ResultSet; CREATE TABLE no produce filas y devuelve false.
-            boolean devuelveFilas = sentencia.execute(ddl);  // DataDefinitionLanguajes es una subfamilia de SQL
+
+            boolean devuelveFilas = sentencia.execute(ddl);
             System.out.println("CREATE TABLE devuelve filas: " + devuelveFilas);
 
             // DatabaseMetaData permite inspeccionar el catálogo sin consultar las tablas de negocio.

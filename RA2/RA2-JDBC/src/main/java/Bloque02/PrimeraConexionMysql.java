@@ -1,4 +1,4 @@
-package es.iesluisbraille.accesodatos.jardin.bloque02;
+package Bloque02;
 
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -11,6 +11,7 @@ public final class PrimeraConexionMysql {
     }
 
     public static void main(String[] args) {
+
 /* Utilizando variables de entorno es la forma mas segura
 * Las credenciales no quedan en el historial de comandos
 * Configuración global: Se configuran una vez en el sistema
@@ -18,29 +19,34 @@ public final class PrimeraConexionMysql {
 //        String url = System.getenv("JARDIN_MYSQL_URL");
 //        String usuario = System.getenv("JARDIN_MYSQL_USER");
 //        String clave = System.getenv("JARDIN_MYSQL_PASSWORD");
+//        JARDIN_MYSQL_URL = jdbc:mysql://localhost:3306/ra2_botanico
+//        JARDIN_MYSQL_USER = botanico
+//        JARDIN_MYSQL_PASSWORD = 1234
 /*Argumentos de línea de comandos (CLI)
 * Más flexible: Puedes cambiar credenciales en cada ejecución
 * Menos segura: Las credenciales quedan en el historial de comandos
 * Ejecución: java PrimeraConexionMysql "jdbc:mysql://localhost:3306/ra2_botanico" "botanico" "1234"*/
-
+//        String url = null;
+//        String usuario = null;
+//        String clave = null;
 //        if (args != null && args.length == 3) {
 //            url = args[0];
 //            usuario = args[1];
 //            clave = args[2];
 //        }
-/* Hardcodear (NO recomendado)
-*url = "jdbc:mysql://localhost:3306/ra2_botanico";
-* usuario = "botanico";
-* clave = "1234"; */
+        /* Hardcodear (NO recomendado)
+        *url = "jdbc:mysql://localhost:3306/ra2_botanico";
+        * usuario = "botanico";
+        * clave = "1234"; */
 //        String url= "jdbc:mysql://localhost:3306/ra2_botanico";
 //        String usuario = "botanico";
 //        String clave = "1234";
 
+//         Hardcodear (NO recomendado) TIDB
+
         String url = "jdbc:mysql://gateway01.eu-central-1.prod.aws.tidbcloud.com:4000/sys?useSSL=true&requireSSL=true";
         String usuario = "49VwnBjuqdwVwpc.root";
-//        String clave = "y8Jj3rF5s4f0gafm";
-        String clave = "qSQdYHPiKzgC5TZz";
-
+        String clave = "zyE55WYrgQSMuDI0";
         if (url == null || url.isBlank() || usuario == null || usuario.isBlank()) {
             System.err.println("Configura JARDIN_MYSQL_URL y JARDIN_MYSQL_USER.");
             return;

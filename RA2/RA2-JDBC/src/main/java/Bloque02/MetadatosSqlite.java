@@ -1,4 +1,4 @@
-package es.iesluisbraille.accesodatos.jardin.bloque02;
+package Bloque02;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -22,8 +22,8 @@ public final class MetadatosSqlite {
         * java MetadatosSqlite                    # Siempre usa data/jardin-botanico.db
         * java MetadatosSqlite otra/ruta.db       # Ignora el argumento, sigue usando data/jardin-botanico.db
         * */
-        Path archivo = Path.of("data/jardin-botanico.db");
-//        Path archivo = args.length == 0 ? Path.of("data", "jardin-botanico.db") : Path.of(args[0]);
+//        Path archivo = Path.of("data/jardin-botanico.db");
+        Path archivo = args.length == 0 ? Path.of("data", "jardin-botanico.db") : Path.of(args[0]);
         /* Usa data/jardin-botanico.db por defecto (si no pasas argumentos), pero puedes pasar una ruta diferente por argumento, más flexible
         * java MetadatosSqlite                    # Usa data/jardin-botanico.db (por defecto)
         * java MetadatosSqlite otra/ruta.db       # Usa otra/ruta.db (argumento)*/

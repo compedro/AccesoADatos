@@ -8,6 +8,7 @@ repositories {
 
 dependencies {
     runtimeOnly("org.xerial:sqlite-jdbc:3.53.4.0")
+    implementation("com.mysql:mysql-connector-j:26.7.0")
     runtimeOnly("com.mysql:mysql-connector-j:26.7.0")
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
@@ -27,7 +28,7 @@ tasks.test {
     useJUnitPlatform()
 }
 
-val paqueteEjemplos = "es.iesluisbraille.accesodatos.jardin.bloque02"
+val paqueteEjemplos = "Bloque2"
 
 listOf(
     "runSqlite" to "PrimeraConexionSqlite",

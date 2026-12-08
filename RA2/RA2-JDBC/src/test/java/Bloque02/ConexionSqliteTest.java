@@ -1,4 +1,4 @@
-package es.iesluisbraille.accesodatos.jardin.bloque02;
+package Bloque02;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
