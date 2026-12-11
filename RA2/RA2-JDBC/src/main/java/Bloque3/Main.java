@@ -12,19 +12,19 @@ public class Main {
 
 
 //        //Parametros de conexion a BBDD SQlite
-//        Path archivo = Path.of("data","jardin-botanico.db");
-//        String url = "jdbc:sqlite:" + archivo.toAbsolutePath();
-//        try (Connection conexion = DriverManager.getConnection(url);
+        Path archivo = Path.of("data", "jardin-botanico.db");
+        String url = "jdbc:sqlite:" + archivo.toAbsolutePath();
+        try (Connection conexion = DriverManager.getConnection(url);
 
-                    //Parametros de conexion a MySQL
-        String url = System.getenv("JARDIN_MYSQL_URL");
-        String usuario = System.getenv("JARDIN_MYSQL_USER");
-        String clave = System.getenv("JARDIN_MYSQL_PASSWORD");
-        try (Connection conexion = DriverManager.getConnection(url, usuario, clave);
+             //Parametros de conexion a MySQL
+//        String url = System.getenv("JARDIN_MYSQL_URL");
+//        String usuario = System.getenv("JARDIN_MYSQL_USER");
+//        String clave = System.getenv("JARDIN_MYSQL_PASSWORD");
+//        try (Connection conexion = DriverManager.getConnection(url, usuario, clave);
 
 
              Statement sentencia = conexion.createStatement()) {
-//            sentencia.execute("PRAGMA foreign_keys = ON");  // Comentar si no se usa SQLite pq es Instruccion especifica de SQLite
+            sentencia.execute("PRAGMA foreign_keys = ON");  // Comentar si no se usa SQLite pq es Instruccion especifica de SQLite
 
             consultaArbolesAdultos(conexion);
             consultaArbolesParcelas(conexion);
@@ -38,34 +38,41 @@ public class Main {
     }
 
 
-private static void consultaArbolesAdultos(Connection conexion) throws SQLException {
-    System.out.println("\n=== 1. Árboles con 20 años o más ===");
+    private static void consultaArbolesAdultos(Connection conexion) throws SQLException {
+        System.out.println("\n=== 1. Árboles con 20 años o más ===");
 
-    String sql = """
-            SELECT id, nombre, especie, edad
-            FROM arbol
-            WHERE edad >= 20
-            ORDER BY edad DESC, id ASC
-            LIMIT 10
-            """;
+        String sql = """
+                SELECT id, nombre, especie, edad
+                FROM arbol
+                WHERE edad >= 20
+                ORDER BY edad DESC, id ASC
+                LIMIT 10
+                """;
 
-    try (Statement sentencia = conexion.createStatement();
-         ResultSet filas = sentencia.executeQuery(sql)) {
+        try (Statement sentencia = conexion.createStatement();
+             ResultSet filas = sentencia.executeQuery(sql)) {
+            ResultSetMetaData metaData = filas.getMetaData();
 
-        if (!filas.next()) {
-            System.out.println("No hay árboles con 20 años o más.");
-            return;
+            if (!filas.next()) {
+                System.out.println("No hay árboles con 20 años o más.");
+                return;
+            }
+
+            System.out.printf("%s\t|\t%s\t\t\t|\t%s\t|\t%s\n",
+                    metaData.getColumnLabel(1),
+                    metaData.getColumnLabel(2),
+                    metaData.getColumnLabel(3),
+                    metaData.getColumnLabel(4));
+
+            do {
+                System.out.printf("%s\t|\t %s \t|\t %s \t|\t %s años%n",
+                        filas.getInt("id"),
+                        filas.getString("nombre"),
+                        filas.getString("especie"),
+                        filas.getInt("edad"));
+            } while (filas.next());
         }
-
-        do {
-            System.out.printf(Locale.ROOT, "%d | %s | %s | %d años%n",
-                    filas.getInt("id"),
-                    filas.getString("nombre"),
-                    filas.getString("especie"),
-                    filas.getInt("edad"));
-        } while (filas.next());
     }
-}
 
     private static void consultaArbolesParcelas(Connection conexion) throws SQLException {
         System.out.println("\n=== 2. Árboles y sus parcelas ===");
@@ -87,7 +94,7 @@ private static void consultaArbolesAdultos(Connection conexion) throws SQLExcept
             }
 
             do {
-                System.out.printf(Locale.ROOT, "%d | %s | %s%n",
+                System.out.printf("%d | %s | %s%n",
                         filas.getInt("arbol_id"),
                         filas.getString("arbol_nombre"),
                         filas.getString("parcela_nombre"));
